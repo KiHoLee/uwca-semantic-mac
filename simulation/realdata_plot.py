@@ -121,6 +121,10 @@ fig.tight_layout()
 fig.savefig('results/fig_realdata.pdf', bbox_inches='tight')
 fig.savefig('results/fig_realdata.png', dpi=140, bbox_inches='tight')
 fig.savefig('results/fig_realdata_c.pdf', bbox_inches='tight')
+import json as _json
+with open('results/realdata_analytic.json','w') as _f:
+    _json.dump({sc:{k:list(map(float,v)) for k,v in d.items()} for sc,d in ana.items()}, _f, indent=1)
+print('saved results/realdata_analytic.json')
 print('saved results/fig_realdata_c.pdf')
 for s in SCEN:
     print(f"[{s}] @20dB  OFDMA={ana[s]['OFDMA'][-1]:.3f} SFDMA={ana[s]['SFDMA'][-1]:.3f} "
