@@ -70,7 +70,7 @@ Each study script is self-contained and writes its JSON into
 inequality in the manuscript with standalone numpy code (no experiment code
 reused): the relevance identity, the mutual-information correlation, the
 subspace ceiling, the LMMSE receiver against an empirical Wiener solution
-(0.1% MSE agreement; the blind form matches the OFDMA cosine to machine
+(0.1% MSE agreement; the blind form matches the OMA cosine to machine
 precision), and the surrogate bound used in the appendix (uniform constant
 0.97). Results: `experiments/verification/math_verify.json`.
 

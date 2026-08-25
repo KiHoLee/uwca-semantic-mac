@@ -61,11 +61,11 @@ axs = [f.add_axes([0.115, AXB, 0.365, AXH]),
        f.add_axes([0.615, AXB, 0.365, AXH])]
 for ax, sc, ttl in zip(axs, ["HIGH", "MIX"], ["(a) HIGH", "(b) MIX"]):
     v = d["scenarios"][sc]
-    ax.semilogy(snr, v["ofdma"]["ser"], "s--", color=C["ofdma"], label="OFDMA")
+    ax.semilogy(snr, v["ofdma"]["ser"], "s--", color=C["ofdma"], label="OMA")
     ax.semilogy(snr, v["lmmse_blind"]["ser"], "v-", color=C["blind"],
                 markevery=(1, 2), label="LMMSE-blind")
     ax.semilogy(snr, v["noma"]["ser"], "^-.", color=C["noma"], label="NOMA-SIC")
-    ax.semilogy(snr, v["uwca"]["ser"], "o-", color=C["uwca"], label="UWCA (prop.)")
+    ax.semilogy(snr, v["uwca"]["ser"], "o-", color=C["uwca"], label="UWCA (proposed)")
     ax.semilogy(snr, v["lmmse_genie"]["ser"], "d:", color=C["genie"],
                 label="LMMSE-genie")
     ax.set_xlabel("SNR (dB)")
@@ -86,7 +86,7 @@ ax.plot(snr, d["uwca"]["rho_decoded"], "o-", color=C["uwca"],
 ax.plot(snr, d["uwca"]["rho_residual"], "s-", color=C["extra"],
         label=r"UWCA residual $\rho(\mathbf{r}_u,\mathbf{r}_v)$")
 ax.plot(snr, d["ofdma"]["rho_decoded"], "^:", color=C["ofdma"],
-        label=r"OFDMA decoded")
+        label=r"OMA decoded")
 ax.set_xlabel("SNR (dB)")
 ax.set_ylabel("Pearson correlation")
 ax.set_xlim(0, 20)
@@ -122,11 +122,11 @@ cur = d["curves"]
 ax.plot(dm, [a[0] for a in cur["uwca_uncorrected"]["10.0"]], "o--",
         color=C["uwca"], alpha=0.5, label="UWCA, uncorrected")
 ax.plot(dm, [a[0] for a in cur["ofdma_uncorrected"]["10.0"]], "s--",
-        color=C["ofdma"], alpha=0.5, label="OFDMA, uncorrected")
+        color=C["ofdma"], alpha=0.5, label="OMA, uncorrected")
 ax.plot(dm, [a[0] for a in cur["uwca_corrected"]["10.0"]], "o-",
         color=C["uwca"], label="UWCA, realigned")
 ax.plot(dm, [a[0] for a in cur["ofdma_corrected"]["10.0"]], "s-",
-        color=C["ofdma"], label="OFDMA, realigned")
+        color=C["ofdma"], label="OMA, realigned")
 ax.plot(dm, [a[0] for a in cur["uwca_corrected_err20"]["10.0"]], "^-.",
         color=C["extra"], label="UWCA, realigned (20% est. err.)")
 ax.set_xlabel(r"maximum timing offset $\Delta$ (symbols)")
