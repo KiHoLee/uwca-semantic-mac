@@ -176,7 +176,7 @@ USER_COLORS = ['#1565C0', '#2E7D32', '#C62828', '#6A1B9A']
 # Method display config:  color / marker+linestyle / linewidth / legend label
 MCFG = {
     'OFDMA':      ('#546E7A', 's--', 1.5, 'OFDMA (Analytical)'),
-    'MAML+Attn':  ('#1565C0', 'o-',  2.4, 'UWCA-SE (Analytical)'),
+    'MAML+Attn':  ('#1565C0', 'o-',  2.4, 'UWCA (analytical)'),
 }
 
 
