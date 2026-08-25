@@ -29,6 +29,8 @@ Cross-Attention" (submitted to IEEE Transactions on Wireless Communications).
   study, attention maps, beta sweep, real-data study).
 - `fig/` — figure PDFs as included in the manuscript.
 
+**Detailed per-experiment documentation (setup, procedure, metrics, key results, reviewer-concern map): [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md).**
+
 ## Figure/number → script → data map
 
 | Manuscript item | Script | Data |
