@@ -1,4 +1,4 @@
-"""E4 v3 — Timing offsets with BLOCK-WISE receiver realignment (R1.8).
+"""E4 — Symbol-timing offsets with block-wise receiver realignment.
 
 The BS knows the per-user timing estimates (pilot-based) and realigns each
 user's block region individually inside the single received frame:
@@ -88,7 +88,7 @@ for label, mode, ep in [("uwca_uncorrected", "uwca_unc", 0.0),
     for snr in out["snr_eval"]:
         cur[str(snr)] = [evaluate(mode, dm, snr, ep) for dm in dgrid]
     out["curves"][label] = cur
-    print(f"[E4v3] {label} 10dB SER: "
+    print(f"[E4] {label} 10dB SER: "
           f"{[round(a[0],3) for a in cur['10.0']]}", flush=True)
 
-save_json("e4_v3_async.json", out)
+save_json("e4_async.json", out)

@@ -1,4 +1,4 @@
-"""E5 — Nonlinear inter-user semantic structure (R1.7, R2.5, R3.2).
+"""E5 — Nonlinear inter-user semantic structure.
 
 Embeddings are produced by fixed random per-user nonlinear view networks
 e_u = normalize(g_u([kappa*s ; p_u])), so the inter-user dependence is

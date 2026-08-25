@@ -1,4 +1,4 @@
-"""E8 v2 — End-to-end joint encoder-decoder training (R1.5), source-anchored.
+"""E8 — End-to-end joint encoder-decoder training, source-anchored metrics.
 
 All fidelity metrics are measured against the SOURCE embedding normalize(x),
 never against the trainable encoder output (a moving target that makes
@@ -69,7 +69,7 @@ def train(mode, epochs=300):
         torch.nn.utils.clip_grad_norm_(model.parameters(), 5.0)
         opt.step()
         if ep % 75 == 0:
-            print(f"  [E8v2-{mode}] ep {ep}/{epochs} "
+            print(f"  [E8-{mode}] ep {ep}/{epochs} "
                   f"loss={float(loss)/len(snrs):.4f}", flush=True)
     return model, enc
 
@@ -119,7 +119,7 @@ for mode in ["frozen", "e2e_moving", "e2e_anchored", "e2e_vicreg"]:
     erank = collapse_metrics(enc)
     ss, cc, rr = curves(model, enc)
     out["configs"][mode] = {"ser": ss, "cos": cc, "retr": rr, "erank": erank}
-    print(f"[E8v2] {mode}: erank={erank:.1f} SER@10={ss[5]:.3f} "
+    print(f"[E8] {mode}: erank={erank:.1f} SER@10={ss[5]:.3f} "
           f"cos@10={cc[5]:.3f} retr@10={rr[5]:.3f}", flush=True)
 
-save_json("e8_v2_e2e.json", out)
+save_json("e8_e2e.json", out)

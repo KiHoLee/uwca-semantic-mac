@@ -1,4 +1,4 @@
-"""E1 — Degrees-of-freedom fairness (R1.10, R3.7).
+"""E1 — Degrees-of-freedom fairness study.
 
 Adds full-dimensional receivers on the SAME received signal:
   - lmmse_blind : optimal linear receiver with cross-user correlation set to 0

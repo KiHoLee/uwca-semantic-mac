@@ -1,5 +1,5 @@
-"""E9 — Online relevance acquisition for sparse top-k attention (R1.2, R3.6)
-and measured selection/sorting overhead (R2.4).
+"""E9 — Online relevance acquisition for sparse top-k attention and measured
+selection overhead.
 
 Protocol (U=32, 8 clusters of 4, k=4):
   frames 1..3 : full attention; the BS estimates beta_hat from the decoded

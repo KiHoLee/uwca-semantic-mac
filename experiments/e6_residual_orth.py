@@ -1,4 +1,4 @@
-"""E6 — Residual (error) orthogonality vs. content preservation (R1.4, R3.3, R2.2).
+"""E6 — Residual (error) orthogonality vs. content preservation.
 
 Resolves the claimed contradiction: the decoded embeddings PRESERVE the shared
 scene correlation (rho(e_hat_u, e_hat_v) tracks beta_uv), while the decoding

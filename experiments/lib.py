@@ -1,5 +1,5 @@
 """
-Shared library for TWC revision-2 experiments (new submission).
+Shared library for the UWCA semantic multiple access studies.
 Single-signal uplink model matching the manuscript:
     y = sum_v g_v (e_v ⊙ m_v) + n,   g_v = |h_v| e^{jΔφ_v}
 All experiments import from here.  Seed fixed = 42.

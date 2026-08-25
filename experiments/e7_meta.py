@@ -1,5 +1,5 @@
-"""E7 v2 — Meta-training over the multi-dimensional task family, OOD transfer,
-adaptation sweep, and eta/gradient logging.
+"""E7 — Meta-training over a multi-dimensional task family: held-out
+transfer, adaptation sweep, and eta/gradient logging.
 
 meta    : the paper's first-order meta-training aggregated over the FULL
           36-task family (SNR x {Rayleigh, Rician K=5,10 dB} x phase {0,10 deg})
@@ -35,15 +35,15 @@ family = [{"snr_db": s, "phase_sigma_deg": p, **f}
 
 eta_log = []
 m_meta = UWCA(d, U, H).to(DEVICE)
-train_multitask(m_meta, gen, family, epochs=300, tag="E7v2-meta",
+train_multitask(m_meta, gen, family, epochs=300, tag="E7-meta",
                 log_state=eta_log)
-torch.save(m_meta.state_dict(), lib.DATA / "e7v2_meta.pt")
+torch.save(m_meta.state_dict(), lib.DATA / "e7_meta.pt")
 
 specialists = {}
 for s in snrs:
     m = UWCA(d, U, H).to(DEVICE)
     train_multitask(m, gen, [{"snr_db": s}], epochs=150,
-                    tag=f"E7v2-spec{int(s)}")
+                    tag=f"E7-spec{int(s)}")
     specialists[s] = m
 
 
@@ -78,7 +78,7 @@ for name, t in test_tasks.items():
             sers.append({"ser": s, "cos": c})
         row[label] = sers
     out["results"][name] = row
-    print(f"[E7v2] {name}: meta={[round(x['ser'],3) for x in row['meta']]} "
+    print(f"[E7] {name}: meta={[round(x['ser'],3) for x in row['meta']]} "
           f"lookup={[round(x['ser'],3) for x in row['lookup']]}", flush=True)
 
 etas = [e["eta"] for e in eta_log]
@@ -87,7 +87,7 @@ out["eta_traj"] = etas[::5]
 out["gnorm_traj"] = gns[::5]
 out["eta_final"], out["eta_max"] = etas[-1], max(etas)
 out["gnorm_max"] = max(gns)
-print(f"[E7v2] eta final={etas[-1]:.3f} max={max(etas):.3f} "
+print(f"[E7] eta final={etas[-1]:.3f} max={max(etas):.3f} "
       f"gnorm max={max(gns):.3f}", flush=True)
 
-save_json("e7_v2_meta.json", out)
+save_json("e7_meta.json", out)

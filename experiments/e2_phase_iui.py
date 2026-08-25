@@ -1,5 +1,5 @@
-"""E2 — Full complex-baseband phase-error model with inter-user leakage (R1.1)
-plus CSI amplitude-error robustness (R2.3).
+"""E2 — Full complex-baseband phase-error model with inter-user leakage,
+plus CSI amplitude-error robustness.
 
 Three evaluation models on HIGH:
   scalar    : real channel, per-user cos(dphi) attenuation only (old model)

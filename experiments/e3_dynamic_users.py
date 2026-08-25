@@ -1,4 +1,4 @@
-"""E3 — Dynamic user arrivals/departures (R1.6, R2.3).
+"""E3 — Dynamic user arrivals and departures.
 
 U_max = 8 mask slots, d = 64.  Activity-aware meta-training samples a random
 active subset each batch; at inference the attention softmax is restricted to
