@@ -1,13 +1,14 @@
 # UWCA Semantic Multiple Access — Reproducibility Package
 
-Simulation code, raw results, and figure sources for the manuscript
+Simulation code, raw results, and plotting scripts for the manuscript
 "Relevance-Aware Semantic Multiple Access via Meta-Learned User-Wise
 Cross-Attention" (submitted to the IEEE Transactions on Communications).
 
 The package contains everything needed to regenerate every number and
 figure in the manuscript: one script per study, the raw JSON/CSV results
 each script produced, and a single plotting script that rebuilds the figure
-PDFs from the stored results without rerunning any experiment.
+PDFs from the stored results without rerunning any experiment. The figure
+files themselves are not included.
 
 **Detailed per-study documentation (question, setup, procedure, metrics,
 key results): [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md).**
@@ -35,7 +36,9 @@ key results): [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md).**
   `experiments/data/` only.
 - `simulation/` — the three-scenario synthetic study, hyperparameter
   ablations, threshold sweeps, and the real-data study.
-- `fig/` — figure PDFs as included in the manuscript.
+- `fig/` — output folder for the figure PDFs. `experiments/make_figures.py`
+  creates it and writes the figures into it when run; the figures are not
+  included.
 
 ## Study → script → data map
 
@@ -58,7 +61,7 @@ key results): [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md).**
 
 ```bash
 python experiments/e1_fair_baselines.py   # writes experiments/data/e1_fair_baselines.json
-python experiments/make_figures.py        # rebuilds the figure PDFs from data/
+python experiments/make_figures.py        # writes the figure PDFs into fig/
 ```
 
 Each study script is self-contained and writes its JSON into

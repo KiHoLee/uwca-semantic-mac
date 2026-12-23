@@ -44,7 +44,8 @@ evaluation uses 150-200 Monte Carlo batches of 64 per point.
   to exploit), UWCA within 0.02 SER.
 - **Artifacts.** `experiments/e1_fair_baselines.py` ->
   `experiments/data/e1_fair_baselines.json` -> `fig/fig_fair.pdf`
-  (manuscript Fig. 3). Trained checkpoints `e1_uwca_{HIGH,LOW,MIX}.pt`
+  (manuscript Fig. 3; written by `experiments/make_figures.py` when run,
+  not included). Trained checkpoints `e1_uwca_{HIGH,LOW,MIX}.pt`
   (reused by E4/E6).
 
 ## E2 — Full complex-baseband phase errors and CSI error
@@ -66,7 +67,8 @@ evaluation uses 150-200 Monte Carlo batches of 64 per point.
   (measured 0.26). CSI: UWCA unchanged within 0.004 (it uses no explicit
   CSI).
 - **Artifacts.** `experiments/e2_phase_iui.py` ->
-  `experiments/data/e2_phase_iui.json`; `fig/fig_phase2.pdf`.
+  `experiments/data/e2_phase_iui.json`; `fig/fig_phase2.pdf` (written by
+  `experiments/make_figures.py` when run, not included).
 
 ## E3 — Dynamic user population
 
@@ -86,7 +88,8 @@ evaluation uses 150-200 Monte Carlo batches of 64 per point.
   per-count retraining is counterproductive, since sparse populations train
   each slot on a fraction of the traffic.
 - **Artifacts.** `experiments/e3_dynamic_users.py` ->
-  `experiments/data/e3_dynamic_users.json`; `fig/fig_dynusers.pdf`.
+  `experiments/data/e3_dynamic_users.json`; `fig/fig_dynusers.pdf` (written
+  by `experiments/make_figures.py` when run, not included).
 
 ## E4 — Symbol-timing offsets and receiver-side realignment
 
@@ -109,7 +112,8 @@ evaluation uses 150-200 Monte Carlo batches of 64 per point.
   residuals sacrifice the affected block, so timing must be held to
   sub-symbol accuracy (which the closed-loop timing advance provides).
 - **Artifacts.** `experiments/e4_async.py` ->
-  `experiments/data/e4_async.json`; `fig/fig_async.pdf`.
+  `experiments/data/e4_async.json`; `fig/fig_async.pdf` (written by
+  `experiments/make_figures.py` when run, not included).
 
 ## E5 — Nonlinear inter-user semantic structure
 
@@ -147,7 +151,8 @@ evaluation uses 150-200 Monte Carlo batches of 64 per point.
   inter-user semantic structure from the delivered embeddings.
 - **Artifacts.** `experiments/e6_residual_orth.py` ->
   `experiments/data/e6_residual_orth.json` -> `fig/fig_resorth.pdf`
-  (manuscript Fig. 4).
+  (manuscript Fig. 4; written by `experiments/make_figures.py` when run,
+  not included).
 
 ## E7 — Adaptation across fading families
 
@@ -229,9 +234,11 @@ evaluation uses 150-200 Monte Carlo batches of 64 per point.
   sweep tau in [0.30,0.50] and the mean-cosine comparison in
   `simulation/threshold_phase_study.py`.
 - **beta sweep** (monotone gain law): `simulation/betasweep.py`
-  (figure `fig/fig4_beta_sweep.pdf`).
+  (writes `simulation/results/fig4_beta_sweep.pdf` when run; the figure is
+  not included).
 - **Attention heatmaps**: `simulation/plot_figures.py`
-  (figure `fig/fig6_hlm.pdf`).
+  (writes `simulation/results/fig6_attn_heatmaps.pdf` when run; the figure
+  is not included).
 - **Hyperparameter studies** (S, lambda, d, H, K):
   `simulation/ablation_hks.py`, `simulation/dsweep.py`,
   `simulation/e2e_check.py`.
